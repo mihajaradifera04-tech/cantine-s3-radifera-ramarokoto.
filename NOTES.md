@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | RADIFERA ANDRIAMISEZA Solo Mihaja | ETU 004983 | mihajaradifera04-tech |
+| Étudiant B | RAMAROKOTO Nirina Anthonie| ETU004917 | |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/mihajaradifera04-tech/cantine-s3-radifera-ramarokoto..git
 
 ---
 
@@ -88,12 +88,28 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les champs du formulaire sont en texte libre. Pourquoi ne pas compter seulement sur les contrôles du navigateur (champ « nombre », champ « date ») ?
+
+   **Réponse :** Les contrôles du navigateur peuvent être contournés ou ne pas être exécutés si la requête est envoyée autrement. Le serveur doit donc vérifier lui-même toutes les valeurs reçues avant de les enregistrer.
+
+2. Une réservation annulée ne doit jamais compter dans la disponibilité. Dans votre code, à quel endroit cette règle est-elle appliquée ? Que verrait Mme Hanta si on l'oubliait ?
+
+   **Réponse :** La règle est appliquée dans la requête de disponibilité : seules les réservations dont le statut est `confirmee` sont comptées. Si les réservations annulées étaient incluses, elles occuperaient artificiellement des places et la cantine pourrait refuser des demandes alors que ces places sont libres.
+
+3. Pourquoi vérifier les règles dans un ordre fixe ? Donnez un exemple de saisie qui viole deux règles à la fois, et indiquez laquelle s'affiche.
+
+   **Réponse :** Un ordre fixe garantit que le même problème produit toujours le même premier message d'erreur. Par exemple, si le nom est vide et la date invalide, R1 doit être affichée avant R2, car les saisies sont contrôlées avant les dates.
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. Pourquoi garde-t-on l'argent en entiers (Ariary) plutôt qu'en nombres à virgule ? Cherchez dans PHP le résultat de `0.1 + 0.2 == 0.3` et expliquez.
+
+   **Réponse :** En PHP, `0.1 + 0.2 == 0.3` donne `false`, car les nombres à virgule ne représentent pas toujours exactement les décimales en mémoire. Garder les montants en Ariary entiers évite ces erreurs d'arrondi et permet des calculs prévisibles.
+
+2. Pourquoi marquer la réservation « annulée » plutôt que de supprimer la ligne ? Citez deux informations qu'on perdrait avec une suppression.
+
+   **Réponse :** Garder la ligne conserve l'historique de la réservation. La supprimer ferait notamment perdre le montant initial ainsi que les informations d'annulation, comme la date et le remboursement.
+
+3. Pourquoi passer la date du jour en paramètre plutôt que de lire l'horloge du serveur ? Donnez deux avantages pour les tests.
+
+   **Réponse :** Cela rend les tests reproductibles quelle que soit la date réelle de l'ordinateur et permet de choisir une date précise pour tester les limites des règles sans attendre le jour correspondant.
